@@ -1,6 +1,8 @@
-/* BLOQUE: footer - derechos, enlaces legales y redes repartidos */
+/* BLOQUE: footer - ocupa su área de la cuadrícula; por dentro,
+   Flexbox reparte derechos, enlaces legales y redes */
 .footer {
-    display: flex;
+    grid-area: footer;   /* zona "footer" del layout Grid */
+    display: flex;      /* Flexbox solo dentro del componente */
     justify-content: space-around;
     align-items: center;
     flex-wrap: wrap;

@@ -1,6 +1,8 @@
-/* BLOQUE: header - logotipo y menú en extremos opuestos */
+/* BLOQUE: header - ocupa su área de la cuadrícula; por dentro,
+   Flexbox separa el logotipo y el menú en extremos opuestos */
 .header {
-    display: flex;
+    grid-area: header;   /* zona "header" del layout Grid */
+    display: flex;      /* Flexbox solo dentro del componente: logo y menú */
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;

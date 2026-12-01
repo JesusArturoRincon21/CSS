@@ -334,6 +334,55 @@ BEM da nombres claros y planos a cada parte de la tarjeta, las variables mantien
 
 ---
 
+# Actividad 7: Macro-arquitectura bidimensional con Grid CSS
+
+## Objetivo
+
+Reescribir el esqueleto de toda la página (encabezado, menú lateral, contenido y pie) con Grid CSS y automatizar la vitrina de productos con columnas que se adaptan solas, dejando Flexbox únicamente dentro de los componentes pequeños.
+
+## Trabajo realizado
+
+- Se creó la rama `feature/arquitectura-grid` a partir de `feature/arquitectura-flexbox`.
+- `.app-layout` pasó de `display: flex` a `display: grid`.
+- Se dibujó el esqueleto con `grid-template-areas`: `"header header"`, `"sidebar contenido"` y `"footer footer"`.
+- Se definieron `grid-template-rows: auto 1fr auto` y `grid-template-columns: 250px 1fr`.
+- Cada módulo se vinculó a su zona con `grid-area` (`header`, `sidebar`, `contenido`, `footer`).
+- `.main-wrapper` quedó con `display: contents` para que el menú lateral y el contenido fueran hijos directos de la cuadrícula.
+- `.catalog__list` usa `repeat(auto-fit, minmax(min(280px, 100%), 1fr))`.
+- `gap: var(--espaciado-grande)` en `.app-layout` y en `.catalog__list`, tomado del `:root`.
+- Se eliminó el código de Flexbox que ya no servía (`flex` en `.main-wrapper`, `.catalog`, `.menu-lateral` y `.card`).
+- Flexbox se conserva en `.header`, `.footer`, `.menu-lateral`, `.card` y `.card__price-wrapper`.
+- La tarjeta `card--destacada` (producto estrella) ocupa dos columnas con `grid-column: span 2` en pantallas anchas.
+- En pantallas de hasta 700px el layout pasa a una sola columna.
+
+## Archivos modificados
+
+| Archivo | Cambio |
+|---|---|
+| `index.html` | tarjeta del portátil con el modificador `card--destacada` |
+| `style.css` | `.app-layout` en Grid con áreas, `.main-wrapper` con `display: contents` y layout de una columna en pantallas angostas |
+| `css/layout/encabezado.css` | `grid-area: header` |
+| `css/layout/menu-lateral.css` | `grid-area: sidebar` y se quitó `flex` del contenedor |
+| `css/layout/catalogo.css` | `grid-area: contenido` y vitrina con `auto-fit` y `minmax()` |
+| `css/layout/tarjeta.css` | se quitó `flex: 1 1 200px` y `align-self`, y se agregó `grid-column: span 2` a la tarjeta destacada |
+| `css/layout/pie.css` | `grid-area: footer` |
+
+## Hallazgos: Grid CSS Avanzado
+
+<!-- IMPORTANTE: reescribe estos tres puntos con tus propias palabras antes de entregar. -->
+
+### 1. Por qué `grid-template-areas` hace el código más legible
+
+Porque el CSS se lee casi como un dibujo de la pantalla: con solo mirar las filas de nombres se ve dónde queda el encabezado, el menú, el contenido y el pie, sin calcular números de líneas ni columnas. Si se quiere mover una zona, se cambia el nombre en el dibujo.
+
+### 2. Qué pasa con `auto-fit` y `minmax()` en una galería
+
+`minmax(280px, 1fr)` dice que cada columna mide mínimo 280px y como máximo una parte igual del espacio. `auto-fit` calcula cuántas columnas de 280px caben en el ancho disponible y crea esa cantidad. Luego reparte el espacio que sobra entre ellas con `1fr`. Al achicar la ventana, caben menos columnas y las tarjetas bajan solas, sin Media Queries.
+
+### 3. Regla de oro para elegir entre Grid y Flexbox
+
+Grid sirve para la estructura general, cuando hay que pensar en filas y columnas a la vez (el esqueleto de la página y la vitrina). Flexbox sirve para alinear elementos en una sola dirección dentro de un componente (el menú del header, el botón al fondo de la tarjeta). Se combinan: Grid para la estructura y Flexbox para el contenido.
+
 # Tecnologías utilizadas
 
 - HTML5
@@ -343,8 +392,8 @@ BEM da nombres claros y planos a cada parte de la tarjeta, las variables mantien
 
 # Conclusión
 
-Durante estas seis actividades se aprendieron conceptos fundamentales de CSS para mejorar la presentación de una página web.
+Durante estas siete actividades se aprendieron conceptos fundamentales de CSS para mejorar la presentación de una página web.
 
 En la primera actividad se trabajaron los selectores, la herencia, la cascada y la especificidad. En la segunda se aplicaron los conocimientos del modelo de caja, los fondos, los márgenes y los rellenos.
 
-En la tercera se centralizaron los colores, la tipografía y los espaciados en variables CSS. En la cuarta se agregó interactividad con pseudoclases y decoración con pseudoelementos. En la quinta se modularizó el CSS y se aplicó la metodología BEM. En la sexta se aplicó Flexbox a todo el diseño. Finalmente, se organizaron cuatro productos en una misma fila horizontal, cada uno con su propio cuadro y su información correspondiente.
+En la tercera se centralizaron los colores, la tipografía y los espaciados en variables CSS. En la cuarta se agregó interactividad con pseudoclases y decoración con pseudoelementos. En la quinta se modularizó el CSS y se aplicó la metodología BEM. En la sexta se aplicó Flexbox a todo el diseño. En la séptima se reconstruyó la estructura general con Grid CSS (áreas y auto-fit), dejando Flexbox para los componentes pequeños. Finalmente, se organizaron cuatro productos en una misma fila horizontal, cada uno con su propio cuadro y su información correspondiente.

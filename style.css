@@ -63,21 +63,50 @@ body {
 }
 
 /* ==========================================================
-   LAYOUT GLOBAL (Flexbox)
+   LAYOUT GLOBAL (Grid CSS)
+   Grid dibuja la estructura de toda la página (dos dimensiones);
+   Flexbox queda solo dentro de los componentes pequeños.
    ========================================================== */
 
-/* BLOQUE: app-layout - envuelve toda la página.
-   Columna de alto mínimo 100vh: el pie siempre queda abajo. */
+/* BLOQUE: app-layout - lienzo bidimensional de toda la página.
+   Las zonas se "pintan" con nombres en grid-template-areas:
+     fila 1 -> header ocupa las dos columnas
+     fila 2 -> menú lateral (sidebar) y contenido
+     fila 3 -> footer ocupa las dos columnas */
 .app-layout {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-areas:
+        "header  header"
+        "sidebar contenido"
+        "footer  footer";
+    grid-template-rows: auto 1fr auto;   /* la fila central absorbe el espacio y empuja el pie */
+    grid-template-columns: 250px 1fr;    /* menú fijo y el resto para el catálogo */
+    gap: var(--espaciado-grande);
     min-height: 100vh;
 }
 
-/* BLOQUE: main-wrapper - menú lateral y contenido, lado a lado.
-   flex: 1 le ordena absorber todo el alto sobrante. */
+/* BLOQUE: main-wrapper - solo agrupa el aside y el main en el HTML.
+   display: contents lo vuelve "transparente": el aside y el main pasan a ser
+   hijos directos de la cuadrícula .app-layout y pueden ocupar sus áreas. */
 .main-wrapper {
-    display: flex;
-    flex: 1;
-    flex-wrap: wrap; /* en pantallas angostas el menú pasa arriba */
+    display: contents;
+}
+
+/* Pantallas angostas: una sola columna (el menú lateral pasa arriba del catálogo) */
+@media (max-width: 700px) {
+    .app-layout {
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "contenido"
+            "footer";
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* con una sola columna, ambos bloques llevan el mismo margen lateral */
+    .menu-lateral,
+    .catalog {
+        margin: 0 var(--espaciado-medio);
+    }
 }
