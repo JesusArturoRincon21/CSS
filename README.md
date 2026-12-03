@@ -418,9 +418,13 @@ Hacer que el catálogo se adapte a cualquier pantalla escribiendo primero el CSS
 
 Sin esta etiqueta, el celular supone que la página es de escritorio y la dibuja como si la pantalla midiera unos 980px, así que la encoge toda. Por eso los Media Queries nunca detectan el ancho real del aparato. Con `width=device-width` el navegador usa el ancho verdadero del dispositivo y las reglas responsivas se activan cuando deben.
 
-### 2. Diferencia de rendimiento entre `min-width` y `max-width`
+### 2. Diferencia entre `min-width` y `max-width` y su impacto en el rendimiento
 
-Con `min-width` (Mobile First) el celular solo lee las reglas simples de la base y lo complejo se agrega únicamente en pantallas grandes, así que hace menos trabajo y gasta menos CPU y batería. Con `max-width` (Desktop First) el celular recibe y procesa todo el diseño de escritorio y después tiene que anularlo con más reglas, lo que es más trabajo para el procesador y más código para descargar por la red móvil.
+Con `min-width` (Mobile First), primero se escriben los estilos básicos para celulares y después se agregan los cambios necesarios para tabletas y computadores. Esto ayuda a mantener una base sencilla y evita muchas sobrescrituras cuando se diseña para pantallas pequeñas.
+
+Con `max-width` (Desktop First), normalmente se comienza con el diseño de computador y luego se modifican o se anulan propiedades para adaptarlo a celulares. Si se acumulan muchas reglas, la hoja de estilos puede volverse más difícil de mantener y de revisar.
+
+Es importante aclarar que usar `min-width` no significa automáticamente que el celular descargue menos CSS ni que gaste menos CPU o batería: normalmente el navegador descarga la hoja de estilos completa y evalúa las condiciones de las Media Queries. El rendimiento de red depende principalmente del tamaño de los archivos y recursos descargados, mientras que el trabajo del navegador depende de la complejidad de los estilos que debe aplicar. La ventaja de Mobile First es organizar una base móvil sencilla y reducir sobrescrituras innecesarias.
 
 ### 3. Cómo las Grid Areas reorganizan zonas sin mover el HTML
 
