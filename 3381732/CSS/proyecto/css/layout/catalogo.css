@@ -1,0 +1,21 @@
+/* BLOQUE: catalog - ocupa la zona "contenido" de la cuadrícula global.
+   min-width: 0 evita que el contenido empuje la columna 1fr y cause scroll horizontal. */
+.catalog {
+    grid-area: contenido;   /* zona "contenido" del layout Grid */
+    min-width: 0;
+    background-color: var(--color-superficie);
+    padding: var(--espaciado-grande);
+    margin: 0 var(--espaciado-medio);   /* base móvil: margen a ambos lados */
+}
+
+/* ELEMENTO: catalog__list - vitrina líquida de tarjetas (Grid auto-fit).
+   repeat(auto-fit, minmax(280px, 1fr)):
+     - crea tantas columnas de mínimo 280px como quepan en el ancho disponible
+     - si sobra espacio, lo reparte en partes iguales (1fr)
+     - min(280px, 100%) evita desbordes cuando la pantalla es menor a 280px */
+.catalog__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: var(--espaciado-grande);
+    padding: var(--espaciado-medio);
+}

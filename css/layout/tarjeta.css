@@ -10,6 +10,17 @@
     position: relative;
 }
 
+/* ELEMENTO: card__image - foto del producto.
+   Ocupa todo el ancho de la tarjeta y mantiene la proporción 4:3;
+   object-fit: cover evita que la imagen se deforme. */
+.card__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
 /* ELEMENTO: card__title (con línea decorativa ::after) */
 .card__title::after {
     content: "";
@@ -90,5 +101,11 @@
 @media (min-width: 1000px) {
     .card--destacada {
         grid-column: span 2;
+    }
+
+    /* Imagen más panorámica para que la tarjeta ancha no quede tan alta
+       y las demás tarjetas de la fila no tengan tanto espacio vacío */
+    .card--destacada .card__image {
+        aspect-ratio: 16 / 9;
     }
 }
