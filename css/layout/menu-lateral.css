@@ -1,4 +1,4 @@
-/* BLOQUE: menu-lateral - columna con espacios uniformes entre bloques */
+/* BLOQUE: menu-lateral - BASE MÓVIL: columna con espacios uniformes entre bloques */
 .menu-lateral {
     grid-area: sidebar;   /* zona "sidebar" del layout Grid (columna de 250px) */
     display: flex;        /* Flexbox solo dentro del componente */
@@ -6,7 +6,7 @@
     gap: var(--espaciado-grande);
     background-color: var(--color-aside);
     padding: var(--espaciado-grande);
-    margin-left: var(--espaciado-medio);
+    margin: 0 var(--espaciado-medio);   /* base móvil: margen a ambos lados */
 }
 
 /* ELEMENTO: menu-lateral__list (el indicador lo inyecta ::before) */

@@ -63,24 +63,22 @@ body {
 }
 
 /* ==========================================================
-   LAYOUT GLOBAL (Grid CSS)
-   Grid dibuja la estructura de toda la página (dos dimensiones);
-   Flexbox queda solo dentro de los componentes pequeños.
+   LAYOUT GLOBAL (Grid CSS) - MOBILE FIRST
+   El CSS base es el de la pantalla más pequeña: una sola columna.
+   El diseño de varias columnas se agrega al final con min-width,
+   así el celular nunca procesa reglas de escritorio para anularlas.
    ========================================================== */
 
-/* BLOQUE: app-layout - lienzo bidimensional de toda la página.
-   Las zonas se "pintan" con nombres en grid-template-areas:
-     fila 1 -> header ocupa las dos columnas
-     fila 2 -> menú lateral (sidebar) y contenido
-     fila 3 -> footer ocupa las dos columnas */
+/* BLOQUE: app-layout - BASE MÓVIL: todos los bloques en una columna vertical */
 .app-layout {
     display: grid;
     grid-template-areas:
-        "header  header"
-        "sidebar contenido"
-        "footer  footer";
-    grid-template-rows: auto 1fr auto;   /* la fila central absorbe el espacio y empuja el pie */
-    grid-template-columns: 250px 1fr;    /* menú fijo y el resto para el catálogo */
+        "header"
+        "sidebar"
+        "contenido"
+        "footer";
+    grid-template-rows: auto auto 1fr auto;   /* el contenido absorbe el espacio y empuja el pie */
+    grid-template-columns: minmax(0, 1fr);    /* una sola columna que nunca desborda */
     gap: var(--espaciado-grande);
     min-height: 100vh;
 }
@@ -92,21 +90,53 @@ body {
     display: contents;
 }
 
-/* Pantallas angostas: una sola columna (el menú lateral pasa arriba del catálogo) */
-@media (max-width: 700px) {
+/* ==========================================================
+   EXPANSIÓN A TABLETA Y ESCRITORIO (min-width: 768px)
+   Solo aquí se inyecta el diseño de varias columnas.
+   ========================================================== */
+@media (min-width: 768px) {
+
+    /* Layout global: se redibujan las áreas con dos columnas */
     .app-layout {
         grid-template-areas:
-            "header"
-            "sidebar"
-            "contenido"
-            "footer";
-        grid-template-rows: auto auto 1fr auto;
-        grid-template-columns: minmax(0, 1fr);
+            "header  header"
+            "sidebar contenido"
+            "footer  footer";
+        grid-template-rows: auto 1fr auto;
+        grid-template-columns: 250px minmax(0, 1fr);   /* menú fijo y el resto para el catálogo */
     }
 
-    /* con una sola columna, ambos bloques llevan el mismo margen lateral */
-    .menu-lateral,
+    /* Con dos columnas el espacio lateral lo da cada extremo */
+    .menu-lateral {
+        margin: 0 0 0 var(--espaciado-medio);
+    }
+
     .catalog {
-        margin: 0 var(--espaciado-medio);
+        margin: 0 var(--espaciado-medio) 0 0;
+    }
+
+    /* Encabezado: logotipo y menú vuelven a quedar en extremos opuestos */
+    .header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .menu-principal__list {
+        flex-direction: row;
+        gap: var(--espaciado-medio);
+    }
+
+    .menu-principal__link {
+        padding: var(--espaciado-pequeno);
+    }
+
+    /* Pie: derechos, enlaces legales y redes repartidos en una fila */
+    .footer {
+        flex-direction: row;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        text-align: left;
     }
 }

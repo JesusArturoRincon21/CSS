@@ -383,6 +383,49 @@ Porque el CSS se lee casi como un dibujo de la pantalla: con solo mirar las fila
 
 Grid sirve para la estructura general, cuando hay que pensar en filas y columnas a la vez (el esqueleto de la página y la vitrina). Flexbox sirve para alinear elementos en una sola dirección dentro de un componente (el menú del header, el botón al fondo de la tarjeta). Se combinan: Grid para la estructura y Flexbox para el contenido.
 
+# Actividad 8: Diseño responsivo y Mobile First
+
+## Objetivo
+
+Hacer que el catálogo se adapte a cualquier pantalla escribiendo primero el CSS para el celular (una sola columna) y agregando el diseño de varias columnas con Media Queries `min-width`.
+
+## Trabajo realizado
+
+- Se creó la rama `feature/diseno-responsivo` a partir de `feature/arquitectura-grid`.
+- Se verificó la etiqueta `<meta name="viewport" content="width=device-width, initial-scale=1.0">` dentro del `<head>`.
+- El CSS base quedó para celular: `grid-template-areas` con `"header"`, `"sidebar"`, `"contenido"` y `"footer"` en una sola columna.
+- El menú principal y el menú lateral usan `flex-direction: column` en la base. Los enlaces del menú principal tienen más relleno vertical para tocarlos con el pulgar.
+- El pie de página también se apila en columna en la base.
+- Se eliminó la media query anterior `max-width: 700px` (Desktop First) y se reemplazó por `@media (min-width: 768px)` al final de `style.css`.
+- Dentro de ese bloque se redibujan las áreas `"header header"`, `"sidebar contenido"` y `"footer footer"`, con columnas `250px minmax(0, 1fr)`, y el header, el menú principal y el pie vuelven a quedar en fila.
+- Se auditó de 320px a 1920px sin barra de desplazamiento horizontal.
+
+## Archivos modificados
+
+| Archivo | Cambio |
+|---|---|
+| `style.css` | base móvil de una columna y `@media (min-width: 768px)` con el diseño de escritorio |
+| `css/layout/encabezado.css` | header y menú principal en columna en la base |
+| `css/layout/menu-lateral.css` | margen lateral para la base móvil |
+| `css/layout/catalogo.css` | margen lateral para la base móvil |
+| `css/layout/pie.css` | pie en columna en la base |
+
+## Hallazgos: Mobile First y Media Queries
+
+<!-- IMPORTANTE: reescribe estos tres puntos con tus propias palabras antes de entregar. -->
+
+### 1. Por qué la etiqueta viewport es la llave maestra del diseño responsivo
+
+Sin esta etiqueta, el celular supone que la página es de escritorio y la dibuja como si la pantalla midiera unos 980px, así que la encoge toda. Por eso los Media Queries nunca detectan el ancho real del aparato. Con `width=device-width` el navegador usa el ancho verdadero del dispositivo y las reglas responsivas se activan cuando deben.
+
+### 2. Diferencia de rendimiento entre `min-width` y `max-width`
+
+Con `min-width` (Mobile First) el celular solo lee las reglas simples de la base y lo complejo se agrega únicamente en pantallas grandes, así que hace menos trabajo y gasta menos CPU y batería. Con `max-width` (Desktop First) el celular recibe y procesa todo el diseño de escritorio y después tiene que anularlo con más reglas, lo que es más trabajo para el procesador y más código para descargar por la red móvil.
+
+### 3. Cómo las Grid Areas reorganizan zonas sin mover el HTML
+
+El HTML siempre queda en el mismo orden: header, aside, main y footer. Lo que cambia es el dibujo de `grid-template-areas`: en el celular cada nombre va en su propia fila y en pantallas grandes `sidebar` y `contenido` se ponen lado a lado. Como cada etiqueta está ligada a un nombre con `grid-area`, el CSS la ubica donde diga el dibujo sin mover ninguna etiqueta del documento.
+
 # Tecnologías utilizadas
 
 - HTML5
@@ -392,8 +435,8 @@ Grid sirve para la estructura general, cuando hay que pensar en filas y columnas
 
 # Conclusión
 
-Durante estas siete actividades se aprendieron conceptos fundamentales de CSS para mejorar la presentación de una página web.
+Durante estas ocho actividades se aprendieron conceptos fundamentales de CSS para mejorar la presentación de una página web.
 
 En la primera actividad se trabajaron los selectores, la herencia, la cascada y la especificidad. En la segunda se aplicaron los conocimientos del modelo de caja, los fondos, los márgenes y los rellenos.
 
-En la tercera se centralizaron los colores, la tipografía y los espaciados en variables CSS. En la cuarta se agregó interactividad con pseudoclases y decoración con pseudoelementos. En la quinta se modularizó el CSS y se aplicó la metodología BEM. En la sexta se aplicó Flexbox a todo el diseño. En la séptima se reconstruyó la estructura general con Grid CSS (áreas y auto-fit), dejando Flexbox para los componentes pequeños. Finalmente, se organizaron cuatro productos en una misma fila horizontal, cada uno con su propio cuadro y su información correspondiente.
+En la tercera se centralizaron los colores, la tipografía y los espaciados en variables CSS. En la cuarta se agregó interactividad con pseudoclases y decoración con pseudoelementos. En la quinta se modularizó el CSS y se aplicó la metodología BEM. En la sexta se aplicó Flexbox a todo el diseño. En la séptima se reconstruyó la estructura general con Grid CSS (áreas y auto-fit), dejando Flexbox para los componentes pequeños. En la octava se aplicó Mobile First: base para celular en una sola columna y expansión a escritorio con Media Queries `min-width`. Finalmente, se organizaron cuatro productos en una misma fila horizontal, cada uno con su propio cuadro y su información correspondiente.

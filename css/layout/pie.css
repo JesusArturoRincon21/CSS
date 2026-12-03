@@ -1,11 +1,11 @@
-/* BLOQUE: footer - ocupa su área de la cuadrícula; por dentro,
-   Flexbox reparte derechos, enlaces legales y redes */
+/* BLOQUE: footer - BASE MÓVIL: textos y enlaces apilados en columna.
+   La distribución en fila se activa en el @media de style.css. */
 .footer {
     grid-area: footer;   /* zona "footer" del layout Grid */
     display: flex;      /* Flexbox solo dentro del componente */
-    justify-content: space-around;
+    flex-direction: column;
     align-items: center;
-    flex-wrap: wrap;
+    text-align: center;
     gap: var(--espaciado-medio);
     background-color: var(--color-oscuro);
     color: var(--color-texto-claro);

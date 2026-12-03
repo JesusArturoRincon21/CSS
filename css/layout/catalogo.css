@@ -5,7 +5,7 @@
     min-width: 0;
     background-color: var(--color-superficie);
     padding: var(--espaciado-grande);
-    margin-right: var(--espaciado-medio);
+    margin: 0 var(--espaciado-medio);   /* base móvil: margen a ambos lados */
 }
 
 /* ELEMENTO: catalog__list - vitrina líquida de tarjetas (Grid auto-fit).

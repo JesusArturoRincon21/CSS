@@ -1,11 +1,11 @@
-/* BLOQUE: header - ocupa su área de la cuadrícula; por dentro,
-   Flexbox separa el logotipo y el menú en extremos opuestos */
+/* BLOQUE: header - BASE MÓVIL (Mobile First).
+   Logotipo y menú apilados en columna; la fila de escritorio
+   se activa en el @media (min-width: 768px) de style.css. */
 .header {
     grid-area: header;   /* zona "header" del layout Grid */
     display: flex;      /* Flexbox solo dentro del componente: logo y menú */
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
     gap: var(--espaciado-medio);
     background-color: var(--color-oscuro);
     background-image: url('https://nextgenpc.com.co/cdn/shop/files/ChatGPTImageMay17_2025_08_54_18AM.png?v=1747490067&width=940');
@@ -16,10 +16,11 @@
     color: var(--color-texto-claro);
 }
 
-/* BLOQUE: menu-principal - enlaces en fila con espacio uniforme */
+/* BLOQUE: menu-principal - BASE MÓVIL: enlaces apilados en columna */
 .menu-principal__list {
     display: flex;
-    gap: var(--espaciado-medio);
+    flex-direction: column;
+    gap: var(--espaciado-pequeno);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -28,10 +29,11 @@
 /* Texto claro: se lee bien sobre la imagen oscura del encabezado.
    El relleno aporta espacio extra entre enlaces sin salirse de la escala. */
 .menu-principal__link {
+    display: block;   /* toda la franja es clicable: cómodo para el pulgar */
     color: var(--color-texto-claro);
     font-weight: 600;
     text-decoration: none;
-    padding: var(--espaciado-pequeno);
+    padding: var(--espaciado-medio) var(--espaciado-pequeno);
     transition: color var(--transicion);
 }
 
